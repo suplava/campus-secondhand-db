@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "校园二手交易平台数据库系统" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">校园二手交易平台数据库系统</div>
+  <nav>
+    <a href="{{ url_for('home') }}">首页</a>
+    <a href="{{ url_for('items') }}">商品列表</a>
+    <a href="{{ url_for('users') }}">用户列表</a>
+    <a href="{{ url_for('orders') }}">订单列表</a>
+    <a href="{{ url_for('queries') }}">查询展示</a>
+    <a href="{{ url_for('operations') }}">数据操作</a>
+    <a href="{{ url_for('purchase') }}">购买商品</a>
+  </nav>
+</header>
+
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <section class="flash-wrap">
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+      </section>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <span>数据库大作业演示系统</span>
+  <form method="post" action="{{ url_for('reset') }}" onsubmit="return confirm('确定要恢复初始数据库吗？')">
+    <button class="link-button" type="submit">恢复初始数据</button>
+  </form>
+</footer>
+</body>
+</html>

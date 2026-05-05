@@ -1,0 +1,9 @@
+Before submission:
+1. Deploy the site and copy the URL.
+2. Open project_report.docx and replace:
+   - online URL
+   - student name
+   - student ID
+3. Rename the zip file to: YourName+YourStudentID.zip
+4. Record the website operation video and name it: YourName+YourStudentID Video.mp4
+5. Email subject: 26 Database Assignment + YourName

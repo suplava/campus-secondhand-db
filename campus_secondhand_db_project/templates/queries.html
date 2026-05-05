@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>查询展示</h1>
+  <div class="query-buttons">
+    <h3>基本查询</h3>
+    <a class="{{ 'active' if query_type=='unsold' else '' }}" href="{{ url_for('queries', type='unsold') }}">未售商品</a>
+    <a class="{{ 'active' if query_type=='price_gt_30' else '' }}" href="{{ url_for('queries', type='price_gt_30') }}">价格 &gt; 30</a>
+    <a class="{{ 'active' if query_type=='daily_goods' else '' }}" href="{{ url_for('queries', type='daily_goods') }}">生活用品类</a>
+    <a class="{{ 'active' if query_type=='seller_u001' else '' }}" href="{{ url_for('queries', type='seller_u001') }}">u001 发布商品</a>
+
+    <h3>连接查询</h3>
+    <a class="{{ 'active' if query_type=='sold_buyers' else '' }}" href="{{ url_for('queries', type='sold_buyers') }}">已售商品及买家姓名</a>
+    <a class="{{ 'active' if query_type=='order_details' else '' }}" href="{{ url_for('queries', type='order_details') }}">订单：商品名+买家名+日期</a>
+    <a class="{{ 'active' if query_type=='seller_u001_purchased' else '' }}" href="{{ url_for('queries', type='seller_u001_purchased') }}">u001 商品是否被购买</a>
+
+    <h3>聚合与分组</h3>
+    <a class="{{ 'active' if query_type=='stats_total' else '' }}" href="{{ url_for('queries', type='stats_total') }}">商品总数</a>
+    <a class="{{ 'active' if query_type=='stats_category' else '' }}" href="{{ url_for('queries', type='stats_category') }}">每类商品数量</a>
+    <a class="{{ 'active' if query_type=='stats_avg_price' else '' }}" href="{{ url_for('queries', type='stats_avg_price') }}">平均价格</a>
+    <a class="{{ 'active' if query_type=='stats_top_seller' else '' }}" href="{{ url_for('queries', type='stats_top_seller') }}">发布最多的用户</a>
+
+    <h3>视图</h3>
+    <a class="{{ 'active' if query_type=='view_sold' else '' }}" href="{{ url_for('queries', type='view_sold') }}">已售商品视图</a>
+    <a class="{{ 'active' if query_type=='view_unsold' else '' }}" href="{{ url_for('queries', type='view_unsold') }}">未售商品视图</a>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>{{ title }}</h2>
+  {% if rows %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          {% for key in rows[0].keys() %}
+            <th>{{ key }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          {% for key, val in row.items() %}
+            <td>{{ val }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="empty">查询无结果。</p>
+  {% endif %}
+</section>
+{% endblock %}

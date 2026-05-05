@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>校园二手交易平台数据库系统</h1>
+  <p>本系统使用 Flask + SQLite 实现，可在线部署访问；页面直接读取数据库中的用户、商品和订单数据。</p>
+</section>
+
+<section class="cards">
+  <div class="card"><span>用户数量</span><strong>{{ stats.user_count }}</strong></div>
+  <div class="card"><span>商品总数</span><strong>{{ stats.item_count }}</strong></div>
+  <div class="card"><span>订单数量</span><strong>{{ stats.order_count }}</strong></div>
+  <div class="card"><span>未售商品</span><strong>{{ stats.unsold_count }}</strong></div>
+</section>
+
+<section class="panel">
+  <h2>功能导航</h2>
+  <div class="grid-links">
+    <a href="{{ url_for('items') }}">查看商品列表</a>
+    <a href="{{ url_for('users') }}">查看用户列表</a>
+    <a href="{{ url_for('orders') }}">查看订单列表</a>
+    <a href="{{ url_for('queries') }}">查看基本查询、连接查询、聚合分组与视图</a>
+    <a href="{{ url_for('operations') }}">新增商品、修改价格、删除未售商品</a>
+    <a href="{{ url_for('purchase') }}">执行业务逻辑：购买商品</a>
+  </div>
+</section>
+{% endblock %}

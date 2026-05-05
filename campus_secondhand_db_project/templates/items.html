@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>商品列表</h1>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>item_id</th><th>item_name</th><th>category</th><th>price</th><th>status</th><th>seller_id</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td>{{ row.item_id }}</td>
+          <td>{{ row.item_name }}</td>
+          <td>{{ row.category }}</td>
+          <td>{{ "%.2f"|format(row.price) }}</td>
+          <td><span class="badge {{ 'sold' if row.status == 1 else 'unsold' }}">{{ row.status|status_text }}</span></td>
+          <td>{{ row.seller_id }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
